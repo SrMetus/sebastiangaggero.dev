@@ -31,6 +31,20 @@ export const metadata = {
       ogType: 'website',
     },
   },
+  surtrAlert: {
+    en: {
+      title: 'Surtr Alert: Python Case Study | Sebastian Gaggero',
+      description:
+        'Explore Surtr Alert’s WeeChat plugin design: event-driven Python, asynchronous notifications, per-server presence tracking and reliability testing on Linux.',
+      ogType: 'article',
+    },
+    es: {
+      title: 'Surtr Alert: caso de estudio con Python | Sebastian Gaggero',
+      description:
+        'Conoce el diseño de Surtr Alert para WeeChat: Python orientado a eventos, notificaciones asíncronas, presencia por servidor y pruebas de fiabilidad en Linux.',
+      ogType: 'article',
+    },
+  },
   jobRadar: {
     en: {
       title: 'Job Radar: FastAPI Case Study | Sebastian Gaggero',

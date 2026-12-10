@@ -1,0 +1,193 @@
+/* Canonical engineering case-study design, extracted from Job Radar on main.
+   Keep changes scoped to .case-study and preserve the original layout values. */
+.case-study {
+  padding-block: var(--space-4) var(--space-16);
+}
+
+.case-study .introduction {
+  margin-block-end: var(--space-12);
+}
+
+.case-study h1,
+.case-study h2 {
+  letter-spacing: -0.025em;
+}
+
+.case-study h2 {
+  margin-block-end: var(--space-6);
+  font-size: calc(var(--font-size-h3) + var(--space-1));
+  font-weight: var(--font-weight-semibold);
+}
+
+.case-study .chapter {
+  max-inline-size: var(--content-width-reading);
+  padding-block: var(--space-8);
+  border-block-start: 1px solid var(--color-border);
+}
+
+.case-study .chapter-copy {
+  min-inline-size: 0;
+  max-inline-size: var(--content-width-reading);
+}
+
+.case-study .chapter-copy > :last-child {
+  margin-block-end: 0;
+}
+
+.case-study .section-marker,
+.case-study .trace-label,
+.case-study .trace-stage {
+  color: var(--color-primary);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.04em;
+}
+
+.case-study .section-marker {
+  margin-block-end: var(--space-3);
+}
+
+.case-study .lead {
+  font-size: var(--font-size-body-large);
+}
+
+.case-study .back-link,
+.case-study .project-link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 3rem;
+}
+
+.case-study .back-link {
+  margin-block-end: var(--space-4);
+}
+
+.case-study .project-link {
+  font-weight: var(--font-weight-semibold);
+}
+
+.case-study .system-trace {
+  margin-block: var(--space-4) var(--space-8);
+  padding-block: var(--space-4);
+  max-inline-size: var(--content-width-reading);
+}
+
+.case-study figcaption {
+  margin-block-end: var(--space-6);
+}
+
+.case-study figcaption .trace-label,
+.case-study .trace-title,
+.case-study .trace-detail {
+  display: block;
+}
+
+.case-study figcaption .trace-label {
+  margin-block-end: var(--space-2);
+}
+
+.case-study .trace-title {
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-heading);
+}
+
+.case-study .trace-group + .trace-group {
+  margin-block-start: var(--space-6);
+}
+
+.case-study .trace-group > .trace-label {
+  margin-block-end: var(--space-2);
+}
+
+.case-study .trace-stages,
+.case-study .trace-orders,
+.case-study dd {
+  margin: 0;
+}
+
+.case-study .trace-stages > div {
+  display: grid;
+  gap: var(--space-1);
+  padding-block: var(--space-3);
+  border-block-start: 1px solid var(--color-border);
+}
+
+.case-study .trace-stages dd {
+  min-inline-size: 0;
+}
+
+.case-study .trace-detail {
+  font-size: var(--font-size-small);
+}
+
+.case-study .trace-orders > div + div {
+  margin-block-start: var(--space-3);
+}
+
+.case-study .trace-orders dt {
+  font-weight: var(--font-weight-semibold);
+}
+
+.case-study .system-caption {
+  margin: var(--space-4) 0 0;
+  font-size: var(--font-size-small);
+}
+
+.case-study .limitations {
+  margin-block: 0 var(--space-6);
+  padding-inline-start: var(--space-6);
+}
+
+.case-study .limitations li::marker {
+  color: var(--color-primary);
+}
+
+.case-study .limitations li + li {
+  margin-block-start: var(--space-4);
+}
+
+/* Multiple references retain the original project-link presentation. */
+.case-study .project-references {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 48rem) {
+  .case-study .trace-stages > div {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+    gap: var(--space-6);
+    align-items: baseline;
+  }
+
+  .case-study .trace-orders > div {
+    display: grid;
+    grid-template-columns: var(--space-12) minmax(0, 1fr);
+    gap: var(--space-3);
+    align-items: baseline;
+  }
+}
+
+@media (min-width: 64rem) {
+  .case-study {
+    padding-block-end: var(--space-24);
+  }
+
+  .case-study .introduction {
+    margin-block-end: var(--space-16);
+  }
+
+  .case-study .chapter {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+    column-gap: var(--space-8);
+    max-inline-size: calc(var(--content-width-reading) / 0.75 + var(--space-8));
+    padding-block: var(--space-12);
+  }
+
+  .case-study .section-marker {
+    margin: 0;
+    padding-block-start: var(--space-2);
+  }
+}

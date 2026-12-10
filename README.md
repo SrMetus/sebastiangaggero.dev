@@ -14,7 +14,7 @@ Built as a static-first Astro site with bilingual content, engineering case stud
 - Operating-system theme fallback
 - Responsive design, including ultra-narrow mobile layouts
 - Downloadable CVs in English and Spanish
-- Engineering case study for Job Radar
+- Bilingual engineering case studies for Job Radar and Surtr Alert
 - Localized metadata and canonical URLs
 - EN / ES / x-default `hreflang`
 - Open Graph metadata
@@ -43,10 +43,10 @@ The project intentionally avoids unnecessary frontend frameworks and dependencie
 
 ### Portfolio
 
-| Language | Homepage | Job Radar case study     |
-| -------- | -------- | ------------------------ |
-| English  | `/`      | `/projects/job-radar`    |
-| Español  | `/es/`   | `/es/projects/job-radar` |
+| Language | Homepage | Job Radar case study     | Surtr Alert case study     |
+| -------- | -------- | ------------------------ | -------------------------- |
+| English  | `/`      | `/projects/job-radar`    | `/projects/surtr-alert`    |
+| Español  | `/es/`   | `/es/projects/job-radar` | `/es/projects/surtr-alert` |
 
 ### CV
 
@@ -103,27 +103,28 @@ https://github.com/SrMetus/Job-Radar
 
 ### Surtr Alert
 
-Surtr Alert is a Python plugin for WeeChat that provides desktop notifications for IRC activity on Linux.
+Surtr Alert v3.0.1 is an open-source Python plugin for WeeChat on Linux, distributed as a single script under the MIT license without third-party Python runtime dependencies.
 
-It supports:
+Its English and Spanish engineering case studies cover:
 
-- private messages
-- mentions
-- notices
-- friend join events
-- friend leave events
-- ignored nick filtering
-- channel filtering
-- native WeeChat configuration
-- desktop notifications
-- terminal notifications
-- Zenity notifications
-- optional custom sounds
-- logging
+- the notification problem and local delivery solution
+- event-driven architecture using native WeeChat hooks and IRCv3 parsing
+- asynchronous notification and audio delivery
+- per-server presence tracking with MONITOR, ISON and silent initial synchronization
+- X11 focus detection, cooldowns, anti-spam, Do Not Disturb and privacy controls
+- notification delivery fallbacks and `/alert doctor` diagnostics
+- 350 automated tests and GitHub Actions CI across Python 3.9–3.14
+- results and explicit compatibility limitations
 
-### Repository
+Real integration has been verified with WeeChat 4.10.5 on CachyOS, XFCE and X11. Automated tests mock WeeChat and process hooks; the test count is not a code coverage percentage. Wayland integration and other Linux distributions are not claimed as verified. Native Wayland focus suppression is unsupported. Some features require optional system tools and working desktop or audio services.
 
-https://github.com/SrMetus/surtr-alert
+Job Radar remains the primary featured project. Selected Work links to the localized Surtr Alert case study and its repository.
+
+### References
+
+- [Repository](https://github.com/SrMetus/surtr-alert)
+- [v3.0.1 release](https://github.com/SrMetus/surtr-alert/releases/tag/v3.0.1)
+- [Upstream WeeChat contribution](https://github.com/weechat/scripts/pull/620), pending review; submission does not imply acceptance.
 
 ## Localization
 
@@ -138,9 +139,11 @@ Current localized routes:
 /es/
 /projects/job-radar
 /es/projects/job-radar
+/projects/surtr-alert
+/es/projects/surtr-alert
 ```
 
-The architecture uses shared page templates rather than duplicating entire English and Spanish pages.
+The architecture uses shared page templates rather than duplicating entire English and Spanish pages. Job Radar and Surtr Alert reuse the editorial layout rules in `src/styles/case-study.css`, scoped to `.case-study`. The central route registry supplies canonical URLs, reciprocal `hreflang` and language navigation through `BaseLayout`; sitemap serialization preserves the case-study URLs without trailing slashes.
 
 Localized content is stored in:
 
@@ -150,6 +153,7 @@ src/i18n/
 ├── job-radar.ts
 ├── metadata.ts
 ├── routes.ts
+├── surtr-alert.ts
 └── ui.ts
 ```
 
@@ -220,6 +224,8 @@ Implemented features include:
 /es/
 /projects/job-radar
 /es/projects/job-radar
+/projects/surtr-alert
+/es/projects/surtr-alert
 ```
 
 ### CV source routes
@@ -283,6 +289,7 @@ src/
 │   ├── LanguageSelector.astro
 │   ├── SelectedWork.astro
 │   ├── Services.astro
+│   ├── SurtrAlertPage.astro
 │   └── ThemeToggle.astro
 │
 ├── i18n/
@@ -290,6 +297,7 @@ src/
 │   ├── job-radar.ts
 │   ├── metadata.ts
 │   ├── routes.ts
+│   ├── surtr-alert.ts
 │   └── ui.ts
 │
 ├── layouts/
@@ -301,12 +309,15 @@ src/
 │   ├── es/
 │   │   ├── index.astro
 │   │   └── projects/
-│   │       └── job-radar.astro
+│   │       ├── job-radar.astro
+│   │       └── surtr-alert.astro
 │   ├── projects/
-│   │   └── job-radar.astro
+│   │   ├── job-radar.astro
+│   │   └── surtr-alert.astro
 │   └── index.astro
 │
 └── styles/
+    ├── case-study.css
     ├── global.css
     └── tokens.css
 ```
@@ -382,6 +393,20 @@ Spanish Job Radar case study:
 
 ```text
 http://localhost:4321/es/projects/job-radar
+/projects/surtr-alert
+/es/projects/surtr-alert
+```
+
+English Surtr Alert case study:
+
+```text
+http://localhost:4321/projects/surtr-alert
+```
+
+Spanish Surtr Alert case study:
+
+```text
+http://localhost:4321/es/projects/surtr-alert
 ```
 
 English CV source:
@@ -597,6 +622,7 @@ Implemented:
 - Job Radar featured project
 - Job Radar engineering case study
 - Surtr Alert selected work
+- bilingual Surtr Alert engineering case study
 - services
 - capabilities
 - about

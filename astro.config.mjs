@@ -11,7 +11,7 @@ export default defineConfig({
       filter: (page) => !/^\/cv\/(en|es)\/?$/.test(new URL(page).pathname),
       serialize: (item) => ({
         ...item,
-        url: item.url.replace(/(\/projects\/job-radar)\/$/, '$1'),
+        url: item.url.replace(/(\/projects\/(?:job-radar|surtr-alert))\/$/, '$1'),
       }),
     }),
   ],

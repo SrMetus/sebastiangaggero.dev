@@ -1,0 +1,262 @@
+---
+import type { HomepageProjectContent } from '../i18n/home';
+
+interface Props {
+  content: HomepageProjectContent;
+  sectionId?: string;
+  titleId: string;
+  number: string;
+  caseStudyHref: string;
+  externalHref: string;
+}
+const { content, sectionId, titleId, number, caseStudyHref, externalHref } = Astro.props;
+---
+
+<section id={sectionId} class="featured-system" aria-labelledby={titleId}>
+  <header class="system-introduction">
+    <div>
+      <p class="section-label">
+        {number} / {content.label}
+      </p>
+      <h2 id={titleId}>{content.title}</h2>
+    </div>
+    <div class="system-summary">
+      <p class="system-problem">{content.problem}</p>
+      <p>{content.summary}</p>
+    </div>
+  </header>
+
+  <div class="system-explanation">
+    <figure class="system-overview">
+      <figcaption>
+        <span class="section-label">{content.overviewLabel}</span>
+        <span class="overview-caption">{content.overviewCaption}</span>
+      </figcaption>
+      <p class="system-input">{content.input}</p>
+      <dl class="system-stages">
+        {content.stages.map((stage) => (
+          <div class="system-stage">
+            <dt>{stage.label}</dt>
+            {stage.items.map((item) => (
+              <dd>{item}</dd>
+            ))}
+          </div>
+        ))}
+      </dl>
+    </figure>
+
+    <dl class="system-notes">
+      {content.notes.map((note) => (
+        <div>
+          <dt>{note.label}</dt>
+          <dd>{note.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+
+  <footer class="system-footer">
+    <dl class="system-metadata">
+      {content.metadata.map((group) => (
+        <div>
+          <dt>{group.label}</dt>
+          <dd>{group.value}</dd>
+        </div>
+      ))}
+    </dl>
+    <div class="system-links">
+      <a href={caseStudyHref}>{content.caseStudyLabel}</a>
+      <a class="live-link" href={externalHref} target="_blank" rel="noopener noreferrer">
+        {content.externalLabel}
+      </a>
+    </div>
+  </footer>
+</section>
+
+<style>
+  .featured-system {
+    padding-block: var(--space-12) var(--space-16);
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  .system-introduction,
+  .system-explanation {
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  .section-label,
+  .system-notes dt,
+  .system-metadata dt {
+    color: var(--color-primary);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-body);
+    letter-spacing: 0.04em;
+  }
+
+  .section-label {
+    display: block;
+    margin-block-end: var(--space-3);
+  }
+
+  h2 {
+    margin: 0;
+    font-size: var(--font-size-h2);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-heading);
+    letter-spacing: -0.025em;
+  }
+
+  .system-summary {
+    max-inline-size: 60ch;
+  }
+
+  .system-summary p:last-child {
+    margin: 0;
+  }
+
+  .system-problem {
+    font-size: var(--font-size-body-large);
+    margin-block-end: var(--space-6);
+  }
+
+  .system-explanation {
+    margin-block: var(--space-8) var(--space-6);
+  }
+
+  figure,
+  dl,
+  dd {
+    margin: 0;
+  }
+
+  .overview-caption {
+    display: block;
+    font-size: var(--font-size-small);
+  }
+
+  .system-input {
+    margin-block: var(--space-6) var(--space-4);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .system-stages {
+    display: grid;
+    gap: var(--space-8);
+    padding-inline-start: var(--space-4);
+    border-inline-start: 1px solid var(--color-border);
+  }
+
+  .system-stage dt {
+    margin-block-end: var(--space-1);
+    color: var(--color-primary);
+    font-size: var(--font-size-body-large);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .system-stage dd + dd {
+    margin-block-start: var(--space-1);
+  }
+
+  .system-notes {
+    display: grid;
+    align-content: start;
+    gap: var(--space-6);
+    padding-block-start: var(--space-6);
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  .system-notes dt,
+  .system-metadata dt {
+    margin-block-end: var(--space-1);
+  }
+
+  .system-notes dd {
+    max-inline-size: 40ch;
+  }
+
+  .system-footer {
+    display: grid;
+    gap: var(--space-6);
+    padding-block-start: var(--space-4);
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  .system-metadata {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-6) var(--space-8);
+  }
+
+  .system-footer a {
+    justify-self: start;
+    display: inline-flex;
+    align-items: flex-start;
+    min-block-size: 3rem;
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .system-links {
+    display: grid;
+    align-content: start;
+    min-inline-size: 0;
+    gap: var(--space-1);
+  }
+
+  .system-links .live-link {
+    font-weight: var(--font-weight-regular);
+  }
+
+  @media (min-width: 48rem) {
+    .featured-system {
+      padding-block: var(--space-16);
+    }
+
+    .system-introduction {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: var(--space-12);
+    }
+
+    .system-explanation {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-12);
+      margin-block: var(--space-12) var(--space-8);
+    }
+
+    .system-notes {
+      padding-block-start: 0;
+      padding-inline-start: var(--space-6);
+      border-block-start: 0;
+      border-inline-start: 1px solid var(--color-border);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .system-explanation {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: var(--space-16);
+    }
+
+    .system-stages {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.25fr);
+      gap: var(--space-6);
+      padding-inline-start: 0;
+      padding-block-start: var(--space-4);
+      border-inline-start: 0;
+      border-block-start: 1px solid var(--color-border);
+    }
+
+    .system-footer {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      align-items: start;
+      gap: var(--space-6);
+    }
+
+    .system-metadata {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 0.55fr);
+      gap: var(--space-4);
+    }
+  }
+</style>

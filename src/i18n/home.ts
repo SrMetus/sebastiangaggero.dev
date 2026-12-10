@@ -1,17 +1,36 @@
 import type { Locale } from './routes';
 
+type ProjectDetail = { label: string; value: string };
+type ProjectStage = { label: string; items: string[] };
+
+export interface HomepageProjectContent {
+  title: string;
+  label: string;
+  problem: string;
+  summary: string;
+  overviewLabel: string;
+  overviewCaption: string;
+  input: string;
+  stages: [ProjectStage, ProjectStage, ProjectStage];
+  notes: [ProjectDetail, ProjectDetail, ProjectDetail];
+  metadata: [ProjectDetail, ProjectDetail, ProjectDetail];
+  caseStudyLabel: string;
+  externalLabel: string;
+}
+
 const en = {
   hero: {
     eyebrow: 'SYSTEMS · APIs · AUTOMATION',
     heading: 'Python Backend Developer',
     description:
       'I build backend systems, APIs and automation with Python to solve practical problems without unnecessary complexity.',
-    exploreLabel: 'Explore Job Radar',
+    exploreLabel: 'Explore projects',
     githubLabel: 'View GitHub',
     focusLabel: 'FOCUS',
     focus: 'FastAPI · REST APIs · Automation',
   },
   featuredJobRadar: {
+    title: 'Job Radar',
     label: 'FEATURED SYSTEM',
     problem:
       'External job offers need a consistent structure before they can be compared, filtered and ranked.',
@@ -20,49 +39,78 @@ const en = {
     overviewLabel: 'SYSTEM OVERVIEW',
     overviewCaption: 'Logical responsibilities, not execution order.',
     input: 'External offers',
-    prepare: 'Prepare',
-    ingestion: 'ingestion',
-    normalization: 'normalization',
-    deduplication: 'URL deduplication',
-    persist: 'Persist',
-    serve: 'Serve',
-    filtering: 'filtering',
-    pagination: 'pagination',
-    scoring: 'deterministic scoring',
-    identityLabel: 'URL IDENTITY',
-    identity: 'Duplicate offers are identified through their source URL.',
-    scoringLabel: 'DETERMINISTIC SCORING',
-    scoringNote: 'Defined scoring rules keep ranking behavior predictable and repeatable.',
-    evidenceLabel: 'ENGINEERING EVIDENCE',
-    evidence: 'OpenAPI documentation · pytest · GitHub Actions',
-    applicationLabel: 'APPLICATION',
-    dataLabel: 'DATA',
-    deliveryLabel: 'DELIVERY',
+    stages: [
+      {
+        label: 'Prepare',
+        items: ['ingestion', 'normalization', 'URL deduplication'],
+      },
+      {
+        label: 'Persist',
+        items: ['PostgreSQL'],
+      },
+      {
+        label: 'Serve',
+        items: ['REST API', 'filtering', 'pagination', 'deterministic scoring', 'frontend'],
+      },
+    ],
+    notes: [
+      {
+        label: 'URL IDENTITY',
+        value: 'Duplicate offers are identified through their source URL.',
+      },
+      {
+        label: 'DETERMINISTIC SCORING',
+        value: 'Defined scoring rules keep ranking behavior predictable and repeatable.',
+      },
+      {
+        label: 'ENGINEERING EVIDENCE',
+        value: 'OpenAPI documentation · pytest · GitHub Actions',
+      },
+    ],
+    metadata: [
+      { label: 'APPLICATION', value: 'Python 3.12 · FastAPI' },
+      { label: 'DATA', value: 'PostgreSQL · SQLAlchemy · Alembic' },
+      { label: 'DELIVERY', value: 'Docker' },
+    ],
     caseStudyLabel: 'Read the engineering case study →',
-    liveLabel: 'Open live project →',
-  },
+    externalLabel: 'Open live project →',
+  } satisfies HomepageProjectContent,
   selectedWork: {
+    title: 'Surtr Alert',
     label: 'SELECTED WORK',
-    description: 'Python notification plugin for WeeChat on Linux',
     problem: 'Relevant IRC activity can be easy to miss when attention is elsewhere.',
     summary:
-      'Surtr Alert adds local notifications for channel mentions, private messages and IRC notices, with optional alerts when configured friends join or leave.',
-    implementation:
-      'Python callbacks respond to WeeChat signal hooks, while settings stay in WeeChat’s native plugin configuration. No external web service is required.',
-    pathLabel: 'FROM IRC ACTIVITY TO A LOCAL ALERT',
-    pathCaption: 'Conceptual inputs and outputs, not execution or fallback order.',
-    eventsLabel: 'WeeChat events',
-    mentions: 'channel mentions',
-    messages: 'private messages',
-    notices: 'IRC notices',
-    friends: 'configured friend activity',
-    hooks: 'Python signal hooks',
-    controls: 'Available controls: monitored-channel filters and ignored nicks.',
-    notificationLabel: 'Local notification',
-    log: 'local log',
-    configuration: 'Settings stored in WeeChat.',
-    repositoryLabel: 'View repository →',
-  },
+      'Surtr Alert is a Python notification plugin for WeeChat on Linux. It adds local notifications for channel mentions, private messages and IRC notices, with optional alerts for friend presence.',
+    overviewLabel: 'SYSTEM OVERVIEW',
+    overviewCaption: 'Logical responsibilities, not execution order.',
+    input: 'IRC events',
+    stages: [
+      {
+        label: 'Capture',
+        items: ['mentions', 'private messages', 'notices', 'friend presence'],
+      },
+      {
+        label: 'Process',
+        items: ['event parsing', 'filters', 'focus detection', 'cooldowns', 'privacy'],
+      },
+      {
+        label: 'Deliver',
+        items: ['notify-send', 'terminal', 'Zenity', 'local log', 'audio'],
+      },
+    ],
+    notes: [
+      { label: 'PRESENCE TRACKING', value: 'Per-server MONITOR and ISON.' },
+      { label: 'ASYNC DELIVERY', value: 'Non-blocking notifications and audio playback.' },
+      { label: 'ENGINEERING EVIDENCE', value: '350 automated tests · pytest · GitHub Actions' },
+    ],
+    metadata: [
+      { label: 'APPLICATION', value: 'Python · WeeChat' },
+      { label: 'PLATFORM', value: 'Linux · X11' },
+      { label: 'RELEASE', value: 'v3.0.1 · MIT' },
+    ],
+    caseStudyLabel: 'Read the engineering case study →',
+    externalLabel: 'View repository →',
+  } satisfies HomepageProjectContent,
   services: {
     label: 'SERVICES',
     introduction:
@@ -145,12 +193,13 @@ export const home = {
       heading: 'Desarrollador Backend Python',
       description:
         'Desarrollo sistemas backend, APIs y automatizaciones con Python para resolver problemas concretos sin complejidad innecesaria.',
-      exploreLabel: 'Explorar Job Radar',
+      exploreLabel: 'Explorar proyectos',
       githubLabel: 'Ver GitHub',
       focusLabel: 'ENFOQUE',
       focus: 'FastAPI · REST APIs · Automatización',
     },
     featuredJobRadar: {
+      title: 'Job Radar',
       label: 'SISTEMA DESTACADO',
       problem:
         'Las ofertas de empleo de distintas fuentes necesitan una estructura común para poder compararlas, filtrarlas y ordenarlas.',
@@ -159,52 +208,92 @@ export const home = {
       overviewLabel: 'VISIÓN DEL SISTEMA',
       overviewCaption: 'Responsabilidades lógicas, no orden de ejecución.',
       input: 'Ofertas externas',
-      prepare: 'Preparar',
-      ingestion: 'ingesta',
-      normalization: 'normalización',
-      deduplication: 'deduplicación por URL',
-      persist: 'Persistir',
-      serve: 'Servir',
-      filtering: 'filtrado',
-      pagination: 'paginación',
-      scoring: 'scoring determinista',
-      identityLabel: 'IDENTIDAD POR URL',
-      identity: 'Las ofertas duplicadas se identifican por su URL de origen.',
-      scoringLabel: 'SCORING DETERMINISTA',
-      scoringNote:
-        'Las reglas de scoring definidas permiten que el orden de los resultados sea predecible y repetible.',
-      evidenceLabel: 'EVIDENCIA TÉCNICA',
-      evidence: 'Documentación OpenAPI · pytest · GitHub Actions',
-      applicationLabel: 'APLICACIÓN',
-      dataLabel: 'DATOS',
-      deliveryLabel: 'ENTREGA',
+      stages: [
+        {
+          label: 'Preparar',
+          items: ['ingesta', 'normalización', 'deduplicación por URL'],
+        },
+        {
+          label: 'Persistir',
+          items: ['PostgreSQL'],
+        },
+        {
+          label: 'Servir',
+          items: ['REST API', 'filtrado', 'paginación', 'scoring determinista', 'frontend'],
+        },
+      ],
+      notes: [
+        {
+          label: 'IDENTIDAD POR URL',
+          value: 'Las ofertas duplicadas se identifican por su URL de origen.',
+        },
+        {
+          label: 'SCORING DETERMINISTA',
+          value:
+            'Las reglas de scoring definidas permiten que el orden de los resultados sea predecible y repetible.',
+        },
+        {
+          label: 'EVIDENCIA TÉCNICA',
+          value: 'Documentación OpenAPI · pytest · GitHub Actions',
+        },
+      ],
+      metadata: [
+        { label: 'APLICACIÓN', value: 'Python 3.12 · FastAPI' },
+        { label: 'DATOS', value: 'PostgreSQL · SQLAlchemy · Alembic' },
+        { label: 'ENTREGA', value: 'Docker' },
+      ],
       caseStudyLabel: 'Leer el caso de estudio técnico →',
-      liveLabel: 'Abrir proyecto en línea →',
-    },
+      externalLabel: 'Abrir proyecto en línea →',
+    } satisfies HomepageProjectContent,
     selectedWork: {
+      title: 'Surtr Alert',
       label: 'OTROS PROYECTOS',
-      description: 'Plugin de notificaciones en Python para WeeChat en Linux',
       problem:
         'Es fácil pasar por alto actividad relevante en IRC cuando la atención está en otra parte.',
       summary:
-        'Surtr Alert añade notificaciones locales para menciones en canales, mensajes privados y avisos de IRC, con alertas opcionales cuando los amigos configurados entran o salen.',
-      implementation:
-        'Los callbacks de Python responden a los hooks de señales de WeeChat, y los ajustes se guardan en la configuración nativa de plugins de WeeChat. No requiere un servicio web externo.',
-      pathLabel: 'DE LA ACTIVIDAD EN IRC A UNA ALERTA LOCAL',
-      pathCaption:
-        'Entradas y salidas conceptuales, no orden de ejecución ni de alternativas ante fallos.',
-      eventsLabel: 'Eventos de WeeChat',
-      mentions: 'menciones en canales',
-      messages: 'mensajes privados',
-      notices: 'avisos de IRC',
-      friends: 'actividad de amigos configurados',
-      hooks: 'Hooks de señales en Python',
-      controls: 'Controles disponibles: filtros de canales monitorizados y nicks ignorados.',
-      notificationLabel: 'Notificación local',
-      log: 'registro local',
-      configuration: 'Ajustes guardados en WeeChat.',
-      repositoryLabel: 'Ver repositorio →',
-    },
+        'Surtr Alert es un plugin de notificaciones en Python para WeeChat en Linux. Añade notificaciones locales para menciones en canales, mensajes privados y avisos de IRC, con alertas opcionales de presencia de amigos.',
+      overviewLabel: 'VISIÓN DEL SISTEMA',
+      overviewCaption: 'Responsabilidades lógicas, no orden de ejecución.',
+      input: 'Eventos de IRC',
+      stages: [
+        {
+          label: 'Capturar',
+          items: ['menciones', 'mensajes privados', 'avisos', 'presencia de amigos'],
+        },
+        {
+          label: 'Procesar',
+          items: [
+            'análisis de eventos',
+            'filtros',
+            'detección de foco',
+            'intervalos de espera',
+            'privacidad',
+          ],
+        },
+        {
+          label: 'Entregar',
+          items: ['notify-send', 'terminal', 'Zenity', 'registro local', 'audio'],
+        },
+      ],
+      notes: [
+        { label: 'SEGUIMIENTO DE PRESENCIA', value: 'MONITOR e ISON por servidor.' },
+        {
+          label: 'ENTREGA ASÍNCRONA',
+          value: 'Notificaciones y reproducción de audio sin bloqueos.',
+        },
+        {
+          label: 'EVIDENCIA TÉCNICA',
+          value: '350 pruebas automatizadas · pytest · GitHub Actions',
+        },
+      ],
+      metadata: [
+        { label: 'APLICACIÓN', value: 'Python · WeeChat' },
+        { label: 'PLATAFORMA', value: 'Linux · X11' },
+        { label: 'VERSIÓN', value: 'v3.0.1 · MIT' },
+      ],
+      caseStudyLabel: 'Leer el caso de estudio técnico →',
+      externalLabel: 'Ver repositorio →',
+    } satisfies HomepageProjectContent,
     services: {
       label: 'SERVICIOS',
       introduction:

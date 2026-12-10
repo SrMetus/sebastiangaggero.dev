@@ -1,0 +1,98 @@
+---
+import '../styles/case-study.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Footer from './Footer.astro';
+import { surtrAlert } from '../i18n/surtr-alert';
+import { metadata } from '../i18n/metadata';
+import { routes, type Locale } from '../i18n/routes';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const content = surtrAlert[locale];
+const references = [
+  { href: 'https://github.com/SrMetus/surtr-alert', label: content.repositoryLabel },
+  {
+    href: 'https://github.com/SrMetus/surtr-alert/releases/tag/v3.0.1',
+    label: content.releaseLabel,
+  },
+  { href: 'https://github.com/weechat/scripts/pull/620', label: content.upstreamLabel },
+];
+---
+
+<BaseLayout metadata={metadata.surtrAlert[locale]} locale={locale} page="surtrAlert">
+  <main id="main-content" tabindex="-1">
+    <article class="case-study" aria-labelledby="case-study-title">
+      <header class="container-reading introduction">
+        <a class="back-link" href={`${routes.home[locale]}#work`}>
+          {content.backLabel}
+        </a>
+        <h1 id="case-study-title">Surtr Alert</h1>
+        <p class="lead">{content.lead}</p>
+        <p>{content.introduction}</p>
+        <ul class="project-references" role="list">
+          {references.map((reference) => (
+            <li>
+              <a
+                class="project-link"
+                href={reference.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {reference.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </header>
+
+      {content.sections.map((section, index) => (
+        <>
+          <section class="container chapter" aria-labelledby={`${section.id}-title`}>
+            <p class="section-marker">
+              {String(index + 1).padStart(2, '0')} / {section.label}
+            </p>
+            <div class="chapter-copy">
+              <h2 id={`${section.id}-title`}>{section.title}</h2>
+              {section.paragraphs.map((paragraph) => (
+                <p>{paragraph}</p>
+              ))}
+              {section.id === 'testing' && (
+                <p>
+                  {content.diagnostics.beforeCode} <code>/alert doctor</code>{' '}
+                  {content.diagnostics.afterCode}
+                </p>
+              )}
+            </div>
+          </section>
+
+          {section.id === 'architecture' && (
+            <figure class="container system-trace" aria-describedby="system-caption">
+              <figcaption>
+                <span class="trace-label">{content.trace.label}</span>
+                <span class="trace-title" id="trace-title">
+                  {content.trace.title}
+                </span>
+              </figcaption>
+              <dl class="trace-stages" aria-labelledby="trace-title">
+                {content.trace.stages.map((stage, stageIndex) => (
+                  <div>
+                    <dt class="trace-stage">
+                      {String(stageIndex + 1).padStart(2, '0')} / {stage.label}
+                    </dt>
+                    <dd>{stage.description}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p class="system-caption" id="system-caption">
+                {content.trace.caption}
+              </p>
+            </figure>
+          )}
+        </>
+      ))}
+    </article>
+  </main>
+  <Footer />
+</BaseLayout>
